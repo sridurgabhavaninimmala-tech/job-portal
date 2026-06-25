@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-12 mb-4">
+    <h2>Applications Received</h2>
+  </div>
+  <div class="col-12">
+    {% if applications %}
+      <div class="list-group">
+        {% for application in applications %}
+          <div class="list-group-item mb-2">
+            <h5>{{ application.applicant_name }}</h5>
+            <p class="mb-1 text-muted">Applied to <strong>{{ jobs[application.job_id].title }}</strong> on {{ application.created_at.strftime('%Y-%m-%d') }}</p>
+            <p class="mb-1"><strong>Email:</strong> {{ application.applicant_email }}</p>
+            <p class="mb-1"><strong>Resume:</strong> {{ application.resume or 'N/A' }}</p>
+            <p class="mb-0"><strong>Cover letter:</strong> {{ application.cover_letter or 'N/A' }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-warning">No applications have been submitted yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

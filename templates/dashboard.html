@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mb-4">Dashboard</h2>
+    </div>
+    {% if g.user.role == 'employer' %}
+      <div class="col-md-12 mb-4">
+        <div class="alert alert-info">
+          You are logged in as <strong>{{ g.user.name }}</strong> (Employer).
+          <a href="{{ url_for('post_job') }}" class="btn btn-sm btn-primary ms-3">Post a new job</a>
+        </div>
+      </div>
+      <div class="col-12">
+        <h4>Your Job Listings</h4>
+        {% if jobs %}
+          <div class="list-group">
+            {% for job in jobs %}
+              <div class="list-group-item mb-2">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <h5 class="mb-1">{{ job.title }}</h5>
+                    <p class="mb-1 text-muted">{{ job.company }} • {{ job.location }}</p>
+                  </div>
+                  <div>
+                    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-outline-secondary btn-sm">View</a>
+                    <form action="{{ url_for('delete_job', job_id=job.id) }}" method="post" class="d-inline">
+                      <button class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-warning">You have not posted any jobs yet.</div>
+        {% endif %}
+      </div>
+    {% elif g.user.role == 'job_seeker' %}
+      <div class="col-md-12 mb-4">
+        <div class="alert alert-info">
+          Welcome back, <strong>{{ g.user.name }}</strong>! Browse jobs and view your applications.
+        </div>
+      </div>
+      <div class="col-12">
+        <h4>Your Applications</h4>
+        {% if applications %}
+          <div class="list-group">
+            {% for application in applications %}
+              <div class="list-group-item mb-2">
+                <h5 class="mb-1">{{ application.applicant_name }}</h5>
+                <p class="mb-1">Applied to job ID {{ application.job_id }} on {{ application.created_at.strftime('%Y-%m-%d') }}</p>
+                <p class="mb-1"><strong>Resume:</strong> {{ application.resume or 'N/A' }}</p>
+                <p class="mb-0"><strong>Cover letter:</strong> {{ application.cover_letter or 'N/A' }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-warning">You have not applied to any jobs yet.</div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

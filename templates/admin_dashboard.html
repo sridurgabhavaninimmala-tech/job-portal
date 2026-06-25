@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="alert alert-primary">
+      Admin dashboard for <strong>{{ g.user.name }}</strong>. Manage users and job listings below.
+    </div>
+  </div>
+  <div class="col-md-6">
+    <h4>Users</h4>
+    <div class="list-group">
+      {% for user in users %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ user.name }}</strong> <span class="text-muted">({{ user.role }})</span>
+            <div class="text-muted small">{{ user.email }}</div>
+          </div>
+          {% if user.role != 'admin' %}
+            <form action="{{ url_for('delete_user', user_id=user.id) }}" method="post" class="mb-0">
+              <button class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <h4>Job Listings</h4>
+    <div class="list-group">
+      {% for job in jobs %}
+        <div class="list-group-item d-flex justify-content-between align-items-start">
+          <div>
+            <h5 class="mb-1">{{ job.title }}</h5>
+            <p class="mb-1 text-muted">{{ job.company }} • {{ job.location }}</p>
+          </div>
+          <form action="{{ url_for('admin_delete_job', job_id=job.id) }}" method="post">
+            <button class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

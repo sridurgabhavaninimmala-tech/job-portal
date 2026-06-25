@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title">{{ job.title }}</h2>
+        <p class="text-muted mb-1"><strong>{{ job.company }}</strong> • {{ job.location }}</p>
+        <p class="mb-1"><strong>Category:</strong> {{ job.category or 'General' }}</p>
+        <p class="mb-1"><strong>Salary:</strong> {{ job.salary or 'Negotiable' }}</p>
+        <hr>
+        <p>{{ job.description }}</p>
+      </div>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <small>Posted on {{ job.created_at.strftime('%Y-%m-%d') }}</small>
+        {% if g.user and g.user.role == 'job_seeker' %}
+          <a href="{{ url_for('apply_job', job_id=job.id) }}" class="btn btn-primary">Apply for this job</a>
+        {% elif not g.user %}
+          <a href="{{ url_for('login') }}" class="btn btn-outline-primary">Login to apply</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

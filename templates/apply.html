@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-4">Apply to {{ job.title }}</h2>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" value="{{ g.user.name }}" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" value="{{ g.user.email }}" readonly>
+          </div>
+          <div class="mb-3">
+            <label for="resume" class="form-label">Resume summary</label>
+            <textarea class="form-control" id="resume" name="resume" rows="4"></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="cover_letter" class="form-label">Cover letter</label>
+            <textarea class="form-control" id="cover_letter" name="cover_letter" rows="4"></textarea>
+          </div>
+          <button class="btn btn-primary">Submit application</button>
+          <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-secondary">Back</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
